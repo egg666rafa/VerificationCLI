@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {"id": "static", "kind": "ruff", "paths": ["verifycli", "tests", "examples"], "select": ["E9", "F"]},
+    {
+      "id": "cli",
+      "kind": "pytest",
+      "paths": ["tests"],
+      "required": [
+        "tests/test_cli.py::test_git_replay_without_touching_working_tree",
+        "tests/test_cli.py::test_combined_plan_keeps_independent_gaps_and_failures",
+        "tests/test_cli.py::test_standalone_replays_only_screened_cases_and_preserves_project_failures",
+        "tests/test_cli.py::test_scope_never_discards_existing_requirements"
+      ]
+    }
+  ],
+  "requirements": {
+    "Standalone replay runs only selected cases and preserves project failures": {
+      "cli": [
+        "tests/test_cli.py::test_standalone_replays_only_screened_cases_and_preserves_project_failures",
+        "tests/test_cli.py::test_scope_never_discards_existing_requirements"
+      ]
+    },
+    "An unverified behavior blocks acceptance even when the tests pass": {
+      "cli": ["tests/test_workflows.py::test_pyproject_without_workflow_and_unbound_behavior"]
+    },
+    "A changed test or incomplete baseline cannot silently replace trusted evidence": {
+      "cli": [
+        "tests/test_workflows.py::test_bound_test_cannot_be_silently_emptied",
+        "tests/test_workflows.py::test_baseline_requires_all_declared_evidence"
+      ]
+    },
+    "A replay detects rule replacement and preserves failures alongside evidence gaps": {
+      "cli": [
+        "tests/test_cli.py::test_learned_rule_connects_behavior_and_detects_replacement",
+        "tests/test_cli.py::test_rule_failure_survives_incomplete_native_suite",
+        "tests/test_workflows.py::test_source_error_preserves_failed_assertion_and_missing_ids"
+      ]
+    }
+  }
+}

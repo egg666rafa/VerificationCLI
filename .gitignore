@@ -1,0 +1,16 @@
+.local/
+.verification/
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.env
+.env.*
+*.py[cod]
+*.log
+*.whl
+.coverage
+htmlcov/
