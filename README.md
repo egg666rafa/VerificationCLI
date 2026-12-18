@@ -4,7 +4,11 @@
 
 **第一次来，先读 [AI 说“修好了”，下次还会犯同样的错吗？](docs/introduction.md)** 这篇介绍从一次改标题讲起，不需要会写代码。
 
-[查看系统流程图](docs/workflow.svg) · [从接入到交付的完整指南、功能与缺陷](docs/guide.md)
+## 从提出需求到验证交付
+
+[![VerificationCLI 使用流程。左侧从用户需求走到项目测试，中间从下往上核对结果，右侧分别处理交付、补验和修复。](docs/overview.svg)](docs/overview.svg)
+
+[放大流程图](docs/overview.svg) · [查看一次纠错的详细过程](docs/workflow.svg) · [完整指南、功能与缺陷](docs/guide.md)
 
 ## 开发者命令速查
 

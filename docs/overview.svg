@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="824" viewBox="0 0 1040 824" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">VerificationCLI · 从提出需求到验证交付</title>
+  <desc id="desc">你提出需求或指出旧错。AI 和开发者写下预期结果并验证旧错，加入日常测试。需要独立判断时，VerificationCLI 筛选并保存反例。开发后运行项目测试，按需回放反例和按清单验收。失败就修复重测，证据不足就补验，通过后交付。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#90a7bb" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font: 600 20px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; text-anchor:middle; fill:#8fcdff }
+      .note { font-size:17px; font-weight:400; fill:#b7ccdd }
+      .node rect,.focus rect { fill:#102b42; stroke:#25435d; stroke-width:1.5 }
+      .focus rect { fill:#12334e; stroke:#579bd0 }
+      .focus text { fill:#b1ddff }
+      .option rect { fill:#11283b; stroke:#6296bc; stroke-width:1.5; stroke-dasharray:5 4 }
+      .pill rect { fill:#151a20; stroke:#78b7e6; stroke-width:1.2 }
+      .pill text { font-size:16px; fill:#9cd3ff }
+      .links path { fill:none; stroke:#90a7bb; stroke-width:1.7; stroke-linejoin:round; marker-end:url(#arrow) }
+      .links .extra { stroke-dasharray:6 5 }
+    </style>
+  </defs>
+  <rect width="1040" height="824" rx="20" fill="#18191b"/>
+  <g class="links">
+    <path d="M168 111V166"/>
+    <path d="M168 243V298"/>
+    <path d="M168 375V430"/>
+    <path d="M168 507V562"/>
+    <path class="extra" d="M168 639V694"/>
+    <path d="M298 601H373"/>
+    <path class="extra" d="M298 733H493Q503 733 503 723V640"/>
+    <path d="M503 563V508"/>
+    <path d="M503 431V376"/>
+    <path d="M503 299V244"/>
+    <path d="M503 167V112"/>
+    <path d="M633 73H754"/>
+    <path d="M633 190H754"/>
+    <path d="M881 167V147Q881 137 871 137H605Q595 137 595 147V166"/>
+    <path d="M633 220H675Q685 220 685 230V459Q685 469 695 469H754"/>
+    <path d="M881 507V591Q881 601 871 601H634"/>
+  </g>
+  <g class="focus">
+    <rect x="38" y="36" width="260" height="74" rx="16"/>
+    <text x="168" y="80">你提出需求或指出旧错</text>
+  </g>
+  <g class="node">
+    <rect x="38" y="168" width="260" height="74" rx="16"/>
+    <text x="168" y="199">和 AI 确认预期结果</text>
+    <text x="168" y="225" class="note">例如，改标题后正文不变</text>
+  </g>
+  <g class="node">
+    <rect x="38" y="300" width="260" height="74" rx="16"/>
+    <text x="168" y="331">AI 写出测试用例</text>
+    <text x="168" y="357" class="note">有旧错时先在旧版复现</text>
+  </g>
+  <g class="node">
+    <rect x="38" y="432" width="260" height="74" rx="16"/>
+    <text x="168" y="463">AI 开发或修复功能</text>
+    <text x="168" y="489" class="note">用同一条测试验证改动</text>
+  </g>
+  <g class="node">
+    <rect x="38" y="564" width="260" height="74" rx="16"/>
+    <text x="168" y="595">把检查加入项目测试</text>
+    <text x="168" y="621" class="note">以后改代码也能再次核对</text>
+  </g>
+  <g class="option">
+    <rect x="38" y="696" width="260" height="74" rx="16"/>
+    <text x="168" y="727">独立保存关键反例</text>
+    <text x="168" y="753" class="note">CLI 在错版和修复版上复测</text>
+  </g>
+  <g class="node">
+    <rect x="374" y="564" width="258" height="74" rx="16"/>
+    <text x="503" y="595">运行项目原有测试</text>
+    <text x="503" y="621" class="note">保留全部必跑项</text>
+  </g>
+  <g class="option">
+    <rect x="374" y="432" width="258" height="74" rx="16"/>
+    <text x="503" y="463">按需回放历史反例</text>
+    <text x="503" y="489" class="note">独立核对曾经出错的行为</text>
+  </g>
+  <g class="option">
+    <rect x="374" y="300" width="258" height="74" rx="16"/>
+    <text x="503" y="331">按需执行交付清单</text>
+    <text x="503" y="357" class="note">核对关键行为并生成报告</text>
+  </g>
+  <g class="focus">
+    <rect x="374" y="168" width="258" height="74" rx="16"/>
+    <text x="503" y="199">核对全部必查结果</text>
+    <text x="503" y="225" class="note">测试失败和缺项都要处理</text>
+  </g>
+  <g class="node">
+    <rect x="374" y="36" width="258" height="74" rx="16"/>
+    <text x="503" y="80">整理验证结果</text>
+  </g>
+  <g class="focus">
+    <rect x="756" y="36" width="250" height="74" rx="16"/>
+    <text x="881" y="67">向你交付成果</text>
+    <text x="881" y="93" class="note">说明检查范围和结果</text>
+  </g>
+  <g class="node">
+    <rect x="756" y="168" width="250" height="74" rx="16"/>
+    <text x="881" y="199">开发者补齐证据</text>
+    <text x="881" y="225" class="note">核对改名、跳过或环境问题</text>
+  </g>
+  <g class="node">
+    <rect x="756" y="432" width="250" height="74" rx="16"/>
+    <text x="881" y="463">AI 查明原因并修复</text>
+    <text x="881" y="489" class="note">根据失败记录定位问题</text>
+  </g>
+  <g class="pill">
+    <rect x="136" y="650" width="64" height="32" rx="16"/>
+    <text x="168" y="672">按需</text>
+  </g>
+  <g class="pill">
+    <rect x="471" y="123" width="64" height="32" rx="16"/>
+    <text x="503" y="145">通过</text>
+  </g>
+  <g class="pill">
+    <rect x="650" y="174" width="88" height="32" rx="16"/>
+    <text x="694" y="196">证据不足</text>
+  </g>
+  <g class="pill">
+    <rect x="641" y="386" width="88" height="32" rx="16"/>
+    <text x="685" y="408">发现错误</text>
+  </g>
+  <g class="pill">
+    <rect x="710" y="121" width="64" height="32" rx="16"/>
+    <text x="742" y="143">复核</text>
+  </g>
+  <g class="pill">
+    <rect x="702" y="585" width="96" height="32" rx="16"/>
+    <text x="750" y="607">重新测试</text>
+  </g>
+  <g class="pill">
+    <rect x="311" y="717" width="88" height="32" rx="16"/>
+    <text x="355" y="739">留待回放</text>
+  </g>
+  <g>
+    <rect x="586" y="691" width="422" height="84" rx="16" fill="#1b2127" stroke="#394754"/>
+    <text class="note" x="797" y="724">虚线框内的步骤按需使用。</text>
+    <text class="note" x="797" y="752">本地统计默认关闭，开启后也不会自动上传。</text>
+  </g>
+</svg>
