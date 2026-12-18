@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1340" viewBox="0 0 1000 1340" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">VerificationCLI 如何把一次纠错留给下次开发</title>
+  <desc id="desc">用户说明预期。AI 或开发者写出检查，让它在旧版复现问题，在修复版通过。将它加入日常测试。必要时单独存档、回放或按清单验收。失败则修复重测，证据不足则补验。统计默认关闭。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8Z" fill="#38647b"/>
+    </marker>
+    <marker id="return" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 5 0 10Z" fill="#ad4b32"/>
+    </marker>
+    <style>
+      text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#16344a; font-size:21px }
+      .hero { font-size:38px; font-weight:bold; fill:white }
+      .tag { font-size:18px; fill:#a2e9db; font-weight:bold; letter-spacing:1px }
+      .h { font-size:24px; font-weight:bold }
+      .side { font-weight:bold; fill:#1253a2; font-size:22px }
+      .caption { fill:#3b5566; font-size:19px }
+      .label { fill:#087666; font-weight:bold; font-size:19px }
+      .call { fill:#a03c25; font-size:19px; font-weight:bold }
+      .node { stroke:#78acaa; stroke-width:2; fill:white }
+      .opt { stroke:#8bb2e3; stroke-width:2; fill:#eef5ff }
+      .wire,.branch,.back { stroke:#38647b; stroke-width:3; fill:none; marker-end:url(#arrow); stroke-linejoin:round }
+      .branch { stroke-dasharray:7 6 }
+      .back { stroke:#ad4b32; marker-end:url(#return) }
+    </style>
+  </defs>
+  <rect width="1000" height="1340" fill="#f6f9fb"/>
+  <rect width="1000" height="126" fill="#112f45"/>
+  <text class="tag" x="54" y="39">VerificationCLI    /    v1.1.0</text>
+  <text class="hero" x="52" y="93">一次纠错，怎样留给下一次开发？</text>
+  <path class="wire" d="M57 163h55"/>
+  <text class="caption" x="128" y="170">日常流程</text>
+  <path class="branch" d="M293 163h55"/>
+  <text class="caption" x="364" y="170">按需增加的检查</text>
+  <path class="back" d="M618 163h55"/>
+  <text class="caption" x="689" y="170">修正或补验后再试</text>
+  <rect class="node" x="70" y="203" width="530" height="95" rx="14"/>
+  <text class="h" x="97" y="241">用户指出问题，说明希望看到的结果</text>
+  <text x="97" y="276">“只改了标题，正文应该一字不差。”</text>
+  <path class="wire" d="M335 298v36"/>
+  <rect class="node" x="70" y="335" width="530" height="118" rx="14"/>
+  <text class="h" x="97" y="374">AI 或开发者把这次经历写成测试</text>
+  <text x="97" y="409">准备两行正文，改标题，保存后读回来。</text>
+  <text class="caption" x="97" y="436">核对新标题和完整正文，包括空格与换行。</text>
+  <path class="wire" d="M335 453v36"/>
+  <rect class="node" x="70" y="490" width="530" height="102" rx="14"/>
+  <text class="h" x="97" y="529">同一个测试，先后在两版上运行</text>
+  <text x="97" y="566">旧版能暴露问题，修复后能通过吗？</text>
+  <path class="back" d="M600 542H665"/>
+  <text class="call" x="621" y="529">否</text>
+  <rect x="667" y="439" width="278" height="152" rx="14" fill="#fff2ea" stroke="#dd987e" stroke-width="2"/>
+  <text class="call" x="688" y="475">先找原因</text>
+  <text class="caption" x="688" y="507">旧版也过，核对测试内容。</text>
+  <text class="caption" x="688" y="538">新版仍错，继续修复。</text>
+  <text class="caption" x="688" y="569">环境出错，先恢复环境。</text>
+  <path class="back" d="M804 439V393H602"/>
+  <path class="wire" d="M335 592v56"/>
+  <text class="label" x="351" y="626">是</text>
+  <rect class="node" x="70" y="649" width="530" height="98" rx="14"/>
+  <text class="h" x="97" y="689">开发者把测试加入项目</text>
+  <text x="97" y="724">下次运行原有测试，它就会一起执行。</text>
+  <path class="branch" d="M600 697H665"/>
+  <rect class="opt" x="667" y="639" width="278" height="119" rx="14"/>
+  <text class="side" x="688" y="674">怕判断方法也被改坏？</text>
+  <text class="caption" x="688" y="707">另写独立检查，让工具</text>
+  <text class="caption" x="688" y="735">筛选、复测，单独存档。</text>
+  <path class="wire" d="M335 747v64"/>
+  <text class="label" x="351" y="787">下次修改</text>
+  <path class="branch" d="M805 758v47"/>
+  <rect class="node" x="70" y="812" width="530" height="105" rx="14"/>
+  <text class="h" x="97" y="855">运行项目原有测试</text>
+  <text x="97" y="892">保留原来的必跑项，记录每一处失败。</text>
+  <rect class="opt" x="667" y="806" width="278" height="117" rx="14"/>
+  <text class="side" x="688" y="843">改到关键逻辑时</text>
+  <text class="caption" x="688" y="874">用 check 重做存档的检查，</text>
+  <text class="caption" x="688" y="901">独立核对原来的错误。</text>
+  <path class="wire" d="M335 917v45"/>
+  <path class="branch" d="M805 923v39"/>
+  <rect x="70" y="963" width="875" height="89" rx="14" fill="#163c55"/>
+  <text x="507" y="999" text-anchor="middle" style="fill:white;font-size:24px;font-weight:bold">核对本次需要的全部结果</text>
+  <text x="507" y="1031" text-anchor="middle" style="fill:#d6eaf2;font-size:19px">交付有清单时，可用 accept 统一执行并留报告。清单草稿不算通过。</text>
+  <path class="wire" d="M202 1052v38"/>
+  <path class="wire" d="M507 1052v38"/>
+  <path class="wire" d="M811 1052v38"/>
+  <rect x="70" y="1091" width="265" height="118" rx="14" fill="#fff2ea" stroke="#dd987e" stroke-width="2"/>
+  <rect x="375" y="1091" width="265" height="118" rx="14" fill="#fff8dc" stroke="#c8a248" stroke-width="2"/>
+  <rect x="680" y="1091" width="265" height="118" rx="14" fill="#def5ec" stroke="#65ad98" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text class="h" x="202" y="1129" style="fill:#9f3920">FAIL · 发现失败</text>
+    <text class="caption" x="202" y="1163">定位原因并修复</text>
+    <text class="caption" x="202" y="1190">再跑原来的检查</text>
+    <text class="h" x="507" y="1129" style="fill:#825710">UNKNOWN · 缺证据</text>
+    <text class="caption" x="507" y="1163">找回缺项，核对变更</text>
+    <text class="caption" x="507" y="1190">补验前暂停放行</text>
+    <text class="h" x="812" y="1129" style="fill:#096b57">PASS · 已通过</text>
+    <text class="caption" x="812" y="1163">说明验证了什么</text>
+    <text class="caption" x="812" y="1190">列出尚未检查的范围</text>
+  </g>
+  <path class="back" d="M70 1150H33V866H68"/>
+  <path d="M53 1244H945" stroke="#c8d6de" stroke-width="2"/>
+  <text class="label" x="54" y="1281">可选的本地统计</text>
+  <text class="caption" x="220" y="1281">默认关闭。按项目开启后，在本机统计重复失败、复核标记和机器耗时。</text>
+  <text class="caption" x="54" y="1313">统计不会改变验收结果。确认汇总数字后可导出到本机，是否分享由你决定。</text>
+</svg>
