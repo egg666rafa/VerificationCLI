@@ -10,6 +10,10 @@
 
 [放大流程图](docs/overview.svg) · [查看一次纠错的详细过程](docs/workflow.svg) · [完整指南、功能与缺陷](docs/guide.md)
 
+## 欢迎参与
+
+发现旧错又被放过了、正确改动被拦了，或检查太慢？欢迎[告诉我们发生了什么](https://github.com/egg666rafa/VerificationCLI/issues/new)。不写代码也能贡献一个好例子。想改文档、补测试或提交代码，请看[贡献指南](CONTRIBUTING.md)。
+
 ## 开发者命令速查
 
 **第一次接入**
