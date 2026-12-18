@@ -1,141 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="824" viewBox="0 0 1040 824" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-  <title id="title">VerificationCLI · 从提出需求到验证交付</title>
-  <desc id="desc">你提出需求或指出旧错。AI 和开发者写下预期结果并验证旧错，加入日常测试。需要独立判断时，VerificationCLI 筛选并保存反例。开发后运行项目测试，按需回放反例和按清单验收。失败就修复重测，证据不足就补验，通过后交付。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="742" viewBox="0 0 1080 742" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">AI 写完代码，你还要一遍遍亲手试吗？</title>
+  <desc id="desc">你定下修改标题时正文不变的标准。AI 写代码，程序模拟编辑并核对结果。发现少了一行就交回 AI 修复重测，没测到就补查，查过的结果交给你。以前的修复也能用来验证检查是否可靠。新需求需要你判断。</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M1 1 9 5 1 9" fill="none" stroke="#90a7bb" stroke-width="1.6" stroke-linejoin="round"/>
-    </marker>
     <style>
-      text { font: 600 20px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; text-anchor:middle; fill:#8fcdff }
-      .note { font-size:17px; font-weight:400; fill:#b7ccdd }
-      .node rect,.focus rect { fill:#102b42; stroke:#25435d; stroke-width:1.5 }
-      .focus rect { fill:#12334e; stroke:#579bd0 }
-      .focus text { fill:#b1ddff }
-      .option rect { fill:#11283b; stroke:#6296bc; stroke-width:1.5; stroke-dasharray:5 4 }
-      .pill rect { fill:#151a20; stroke:#78b7e6; stroke-width:1.2 }
-      .pill text { font-size:16px; fill:#9cd3ff }
-      .links path { fill:none; stroke:#90a7bb; stroke-width:1.7; stroke-linejoin:round; marker-end:url(#arrow) }
-      .links .extra { stroke-dasharray:6 5 }
+      text {font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#e9f2fb;font-size:22px}
+      .title {font-weight:700;font-size:36px}
+      .heading {font-weight:700;font-size:24px}
+      .blue {fill:#92ccff}
+      .aqua {fill:#83e6cd}
+      .muted {fill:#bdd0e1;font-size:20px}
+      .small {font-size:18px;font-weight:600}
+      .row {fill:#102b42;stroke:#2e5371;stroke-width:1.5}
+      .flow {stroke:#7bb6e4;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+      .line {stroke:#a1d6ff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
     </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#7bb6e4" stroke-width="2" stroke-linecap="round"/>
+    </marker>
   </defs>
-  <rect width="1040" height="824" rx="20" fill="#18191b"/>
-  <g class="links">
-    <path d="M168 111V166"/>
-    <path d="M168 243V298"/>
-    <path d="M168 375V430"/>
-    <path d="M168 507V562"/>
-    <path class="extra" d="M168 639V694"/>
-    <path d="M298 601H373"/>
-    <path class="extra" d="M298 733H493Q503 733 503 723V640"/>
-    <path d="M503 563V508"/>
-    <path d="M503 431V376"/>
-    <path d="M503 299V244"/>
-    <path d="M503 167V112"/>
-    <path d="M633 73H754"/>
-    <path d="M633 190H754"/>
-    <path d="M881 167V147Q881 137 871 137H605Q595 137 595 147V166"/>
-    <path d="M633 220H675Q685 220 685 230V459Q685 469 695 469H754"/>
-    <path d="M881 507V591Q881 601 871 601H634"/>
+  <rect width="1080" height="742" rx="24" fill="#121a23"/>
+  <text x="40" y="60" class="title">AI 写完代码，你还要一遍遍亲手试吗？</text>
+  <text x="42" y="100" class="muted">假设上次改标题时，文章的最后一段丢了。今天，AI 又要改编辑页。</text>
+  <path class="flow" d="M332 211H392"/>
+  <path class="flow" d="M686 211H746"/>
+  <g transform="translate(40 138)">
+    <rect class="row" width="292" height="146" rx="18"/>
+    <g class="line" transform="translate(22 26)">
+      <path d="M3 1H25Q28 1 28 4V18Q28 21 25 21H14L6 27V21H3Q0 21 0 18V4Q0 1 3 1Z"/>
+      <path d="M7 9H21M7 14H16"/>
+    </g>
+    <text class="heading blue" x="64" y="48">你定下标准</text>
+    <text x="22" y="88">“我只改标题，正文</text>
+    <text x="22" y="120">一个字也不能少。”</text>
   </g>
-  <g class="focus">
-    <rect x="38" y="36" width="260" height="74" rx="16"/>
-    <text x="168" y="80">你提出需求或指出旧错</text>
+  <g transform="translate(394 138)">
+    <rect class="row" width="292" height="146" rx="18"/>
+    <path class="line" d="M31 30L22 39 31 48M44 30L53 39 44 48M41 25L34 53"/>
+    <text class="heading blue" x="66" y="48">AI 写代码</text>
+    <text x="22" y="88">这次换个写法，</text>
+    <text x="22" y="120">原来的要求依然算数。</text>
   </g>
-  <g class="node">
-    <rect x="38" y="168" width="260" height="74" rx="16"/>
-    <text x="168" y="199">和 AI 确认预期结果</text>
-    <text x="168" y="225" class="note">例如，改标题后正文不变</text>
+  <g transform="translate(748 138)">
+    <rect class="row" width="292" height="146" rx="18"/>
+    <g class="line" transform="translate(21 25)">
+      <circle cx="12" cy="12" r="11"/>
+      <path d="M20 20L29 29M7 12L11 16 17 8"/>
+    </g>
+    <text class="heading blue" x="64" y="48">程序替你试</text>
+    <text x="22" y="88">改标题、保存、再打开，</text>
+    <text x="22" y="120">逐字核对保存的正文。</text>
   </g>
-  <g class="node">
-    <rect x="38" y="300" width="260" height="74" rx="16"/>
-    <text x="168" y="331">AI 写出测试用例</text>
-    <text x="168" y="357" class="note">有旧错时先在旧版复现</text>
+  <path class="flow" d="M794 284V320Q794 332 782 332H552Q540 332 540 344V378"/>
+  <path class="flow" d="M894 284V378"/>
+  <path class="flow" d="M394 426H366Q354 426 354 414V320Q354 308 366 308H453Q465 308 465 296V286"/>
+  <text x="371" y="360" class="muted">修好再试</text>
+  <g transform="translate(394 380)">
+    <rect width="292" height="96" rx="16" fill="#34262a" stroke="#955856"/>
+    <text class="heading" x="146" y="39" text-anchor="middle" style="fill:#ffb19c">少了一段</text>
+    <text x="146" y="73" text-anchor="middle">把差异交给 AI 修复</text>
   </g>
-  <g class="node">
-    <rect x="38" y="432" width="260" height="74" rx="16"/>
-    <text x="168" y="463">AI 开发或修复功能</text>
-    <text x="168" y="489" class="note">用同一条测试验证改动</text>
+  <g transform="translate(748 380)">
+    <rect width="292" height="96" rx="16" fill="#103632" stroke="#398a7c"/>
+    <text class="heading aqua" x="146" y="39" text-anchor="middle">标题已改，正文没变</text>
+    <text x="146" y="73" text-anchor="middle">这一步你不用再手动试</text>
   </g>
-  <g class="node">
-    <rect x="38" y="564" width="260" height="74" rx="16"/>
-    <text x="168" y="595">把检查加入项目测试</text>
-    <text x="168" y="621" class="note">以后改代码也能再次核对</text>
+  <g transform="translate(40 325)">
+    <text x="0" y="31" class="heading blue">什么时候还需要你？</text>
+    <text x="0" y="69" class="muted">比如要不要自动整理空行。</text>
+    <text x="0" y="100" class="muted">你决定新的规则，AI 再把它</text>
+    <text x="0" y="131" class="muted">写进下次会跑的检查里。</text>
   </g>
-  <g class="option">
-    <rect x="38" y="696" width="260" height="74" rx="16"/>
-    <text x="168" y="727">独立保存关键反例</text>
-    <text x="168" y="753" class="note">CLI 在错版和修复版上复测</text>
+  <path d="M40 515H1040" stroke="#344451" stroke-width="1.5"/>
+  <text x="40" y="564" class="heading">凭什么相信这条检查？</text>
+  <text x="40" y="606" class="muted">用同一篇文章，分别试两个版本。</text>
+  <text x="40" y="642" class="muted">旧版也通过，就得先改检查。</text>
+  <g transform="translate(462 538)">
+    <rect width="578" height="128" rx="15" fill="#192736" stroke="#324b62"/>
+    <path d="M22 64H556" stroke="#344b61"/>
+    <text x="22" y="41" class="muted">出错的旧版</text>
+    <text x="194" y="41">读回一段</text>
+    <text x="370" y="41" style="fill:#ffb19c">发现丢失，拦住</text>
+    <text x="22" y="104" class="muted">修好的新版</text>
+    <text x="194" y="104">读回两段</text>
+    <text x="370" y="104" class="aqua">内容一致，通过</text>
   </g>
-  <g class="node">
-    <rect x="374" y="564" width="258" height="74" rx="16"/>
-    <text x="503" y="595">运行项目原有测试</text>
-    <text x="503" y="621" class="note">保留全部必跑项</text>
-  </g>
-  <g class="option">
-    <rect x="374" y="432" width="258" height="74" rx="16"/>
-    <text x="503" y="463">按需回放历史反例</text>
-    <text x="503" y="489" class="note">独立核对曾经出错的行为</text>
-  </g>
-  <g class="option">
-    <rect x="374" y="300" width="258" height="74" rx="16"/>
-    <text x="503" y="331">按需执行交付清单</text>
-    <text x="503" y="357" class="note">核对关键行为并生成报告</text>
-  </g>
-  <g class="focus">
-    <rect x="374" y="168" width="258" height="74" rx="16"/>
-    <text x="503" y="199">核对全部必查结果</text>
-    <text x="503" y="225" class="note">测试失败和缺项都要处理</text>
-  </g>
-  <g class="node">
-    <rect x="374" y="36" width="258" height="74" rx="16"/>
-    <text x="503" y="80">整理验证结果</text>
-  </g>
-  <g class="focus">
-    <rect x="756" y="36" width="250" height="74" rx="16"/>
-    <text x="881" y="67">向你交付成果</text>
-    <text x="881" y="93" class="note">说明检查范围和结果</text>
-  </g>
-  <g class="node">
-    <rect x="756" y="168" width="250" height="74" rx="16"/>
-    <text x="881" y="199">开发者补齐证据</text>
-    <text x="881" y="225" class="note">核对改名、跳过或环境问题</text>
-  </g>
-  <g class="node">
-    <rect x="756" y="432" width="250" height="74" rx="16"/>
-    <text x="881" y="463">AI 查明原因并修复</text>
-    <text x="881" y="489" class="note">根据失败记录定位问题</text>
-  </g>
-  <g class="pill">
-    <rect x="136" y="650" width="64" height="32" rx="16"/>
-    <text x="168" y="672">按需</text>
-  </g>
-  <g class="pill">
-    <rect x="471" y="123" width="64" height="32" rx="16"/>
-    <text x="503" y="145">通过</text>
-  </g>
-  <g class="pill">
-    <rect x="650" y="174" width="88" height="32" rx="16"/>
-    <text x="694" y="196">证据不足</text>
-  </g>
-  <g class="pill">
-    <rect x="641" y="386" width="88" height="32" rx="16"/>
-    <text x="685" y="408">发现错误</text>
-  </g>
-  <g class="pill">
-    <rect x="710" y="121" width="64" height="32" rx="16"/>
-    <text x="742" y="143">复核</text>
-  </g>
-  <g class="pill">
-    <rect x="702" y="585" width="96" height="32" rx="16"/>
-    <text x="750" y="607">重新测试</text>
-  </g>
-  <g class="pill">
-    <rect x="311" y="717" width="88" height="32" rx="16"/>
-    <text x="355" y="739">留待回放</text>
-  </g>
-  <g>
-    <rect x="586" y="691" width="422" height="84" rx="16" fill="#1b2127" stroke="#394754"/>
-    <text class="note" x="797" y="724">虚线框内的步骤按需使用。</text>
-    <text class="note" x="797" y="752">本地统计默认关闭，开启后也不会自动上传。</text>
-  </g>
+  <text x="40" y="710" class="muted">如果根本没能读回正文，就还不知道结果。先补查，再交付。</text>
+  <text x="1040" y="710" text-anchor="end" class="small blue">VerificationCLI</text>
 </svg>
