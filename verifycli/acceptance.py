@@ -5,11 +5,19 @@ import json
 import os
 import platform
 import subprocess
-import time
 from argparse import Namespace
 from pathlib import Path
 
-from .cli import INPUT_ERRORS, check, digest, require, summary, unique_fields
+from .cli import (
+    INPUT_ERRORS,
+    check,
+    digest,
+    evidence_bytes,
+    require,
+    run_command,
+    summary,
+    unique_fields,
+)
 from .discovery import NPM, directory, generate
 from .tool_checks import npm_check, python_check
 
@@ -24,15 +32,10 @@ def capture(opts, item, dest, label, command, *, env=None):
     output, log = dest / (label + '.out'), dest / (label + '.log')
     step = {'command': command, 'cwd': str(opts.project), 'raw': output.name, 'log': log.name, 'exit': None}
     item['runs'].append(step)
-    start = time.monotonic()
-    try:
-        with output.open('xb') as out, log.open('xb') as err:
-            proc = subprocess.run(command, cwd=opts.project, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
-                                  timeout=opts.timeout, env=env, check=False)
-        step.update(exit=proc.returncode, sha256=digest(output))
-    finally:
-        step['seconds'] = round(time.monotonic() - start, 3)
-    return proc.returncode, output.read_text(encoding='utf8')
+    with output.open('xb') as out, log.open('xb') as err:
+        code = run_command(step, env, opts.timeout, out, err)
+    text = evidence_bytes(output, step).decode('utf8')
+    return code, text.replace('\r\n', '\n').replace('\r', '\n')
 
 
 def ruff(opts, item, dest, spec):
@@ -93,8 +96,8 @@ def mocha(opts, item, dest, spec):
     env.pop('MOCHA_OPTIONS', None)
     code, _ = capture(opts, item, dest, 'mocha', [*command, '--', *spec['paths']], env=env)
     require(output.is_file(), 'Mocha did not produce a report, see mocha.log')
-    item.update(report=output.name, sha256=digest(output))
-    return mocha_results(output.read_bytes(), code)
+    item['report'] = output.name
+    return mocha_results(evidence_bytes(output, item), code)
 
 
 def project_pytest(opts, item, dest, paths, original):
@@ -123,21 +126,17 @@ def project_pytest(opts, item, dest, paths, original):
                            for key in ('PYTEST_ADDOPTS', 'PYTHONPATH', 'PYTEST_PLUGINS',
                                        'PYTEST_DISABLE_PLUGIN_AUTOLOAD') if key in os.environ}}
     item['runs'].append(step)
-    start = time.monotonic()
     try:
         with log.open('xb') as stream:
-            proc = subprocess.run(command, cwd=opts.project, env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                  stdin=subprocess.DEVNULL, timeout=opts.timeout, check=False)
-        step['exit'] = proc.returncode
+            run_command(step, env, opts.timeout, stream)
     except subprocess.TimeoutExpired:
         gaps.append(f'pytest timed out after {opts.timeout}s')
-    finally:
-        step['seconds'] = round(time.monotonic() - start, 3)
     item['exit'] = step['exit']
     failures = {}
     if events.is_file():
-        step.update(events=events.name, events_sha256=digest(events))
-        for line in events.read_bytes().splitlines():
+        data = events.read_bytes()
+        step.update(events=events.name, events_sha256=hashlib.sha256(data).hexdigest())
+        for line in data.splitlines():
             try:
                 event = json.loads(line)
                 if event['status'] == 'failed':
@@ -152,10 +151,10 @@ def project_pytest(opts, item, dest, paths, original):
         item.update(gaps=gaps, tests=list(failures), failed=list(failures))
         item.setdefault('reason', gaps[0])
         return 'FAIL' if failures else 'UNKNOWN'
-    raw = json.loads(output.read_bytes(), object_pairs_hook=unique_fields)
+    raw = json.loads(evidence_bytes(output, step), object_pairs_hook=unique_fields)
     native = raw['native']
     incomplete = raw['incomplete']
-    step.update(raw=output.name, sha256=digest(output), native=summary(native))
+    step.update(raw=output.name, native=summary(native))
     step['native']['incomplete'] = incomplete
     item.update(tests=list(native), total=len(native), failed=step['native']['failed'], calls=raw['calls'])
     gaps.extend(raw['errors'])
@@ -215,15 +214,10 @@ def evaluate(opts, item, dest, spec, original=None):
     if kind == 'ruff-format':
         return python_check(opts, item, dest, spec, capture)
     if kind == 'rule':
-        target = Namespace(**vars(opts))
-        target.rule = (opts.plan.parent / spec['rule']).resolve()
-        item['rule'] = str(target.rule)
-        status = check(target, item, dest, inventory=True)
-        result = item['runs'][-1]
-        raw = json.loads((dest / result['raw']).read_bytes())
-        item['tests'] = list(raw['native']) + list(raw['cases'])
+        opts.rule = (opts.plan.parent / spec['rule']).resolve()
+        item['rule'] = str(opts.rule)
+        status = check(opts, item, dest, inventory=True)
         names(item['tests'], 'rule test IDs')
-        item['failed'] = result['native']['failed'] + result['cases']['failed']
         return status
     if 'default_paths' in spec:
         require(spec['default_paths'] is True and 'paths' not in spec, 'choose default_paths or paths')

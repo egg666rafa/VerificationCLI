@@ -5,7 +5,7 @@ import re
 import shutil
 from pathlib import Path
 
-from .cli import digest, require, unique_fields
+from .cli import digest, evidence_bytes, require, unique_fields
 from .discovery import NPM, manifest
 
 
@@ -126,8 +126,8 @@ def npm_check(opts, item, dest, spec, capture):
     require(manifest(root)[1] == sha, 'package.json changed during execution')
     if kind in ('vitest', 'playwright', 'eslint'):
         require(output.is_file(), 'no structured report, see ' + kind + '.log')
-        item.update(report=output.name, sha256=digest(output))
-        data = json.loads(output.read_bytes(), object_pairs_hook=unique_fields)
+        item['report'] = output.name
+        data = json.loads(evidence_bytes(output, item), object_pairs_hook=unique_fields)
         if kind == 'eslint':
             require(isinstance(data, list) and data, 'no ESLint files')
             errors = sum(row['errorCount'] for row in data)

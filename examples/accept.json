@@ -35,6 +35,21 @@
         "tests/test_cli.py::test_rule_failure_survives_incomplete_native_suite",
         "tests/test_workflows.py::test_source_error_preserves_failed_assertion_and_missing_ids"
       ]
+    },
+    "Only opted-in observations persist and only reviewed counts can be exported": {
+      "cli": [
+        "tests/test_feedback.py::test_consent_scoped_to_user_and_project_revoke_and_purge",
+        "tests/test_feedback.py::test_repeat_needs_real_recovery_and_sharing_needs_current_preview",
+        "tests/test_feedback.py::test_expiry_revocation_and_reenable_during_run",
+        "tests/test_feedback.py::test_evidence_gap_is_not_a_confirmed_false_block"
+      ]
+    },
+    "Observation preserves native outcomes and never double counts nested executions": {
+      "cli": [
+        "tests/test_feedback.py::test_nested_pytest_and_learning_count_once",
+        "tests/test_feedback.py::test_lost_storage_does_not_change_native_result_or_cli_verdict",
+        "tests/test_feedback.py::test_skip_and_teardown_error_never_recover_a_failure"
+      ]
     }
   }
 }

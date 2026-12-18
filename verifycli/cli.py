@@ -13,7 +13,7 @@ from difflib import get_close_matches
 from pathlib import Path
 from tempfile import mkdtemp
 
-from . import __version__
+from . import __version__, feedback
 from .history import learn_git
 
 RUNNER = Path(__file__).with_name('runner.py').resolve()
@@ -28,6 +28,13 @@ def require(ok, detail):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def evidence_bytes(path, step):
+    """Hash the same bytes that will be parsed as evidence."""
+    data = path.read_bytes()
+    step['sha256'] = hashlib.sha256(data).hexdigest()
+    return data
 
 
 def unique_fields(pairs):
@@ -54,6 +61,7 @@ def arguments():
     rule = argparse.ArgumentParser(add_help=False, parents=[common])
     rule.add_argument('--rule', type=Path, required=True, help='rule JSON to create or read')
     sub = parser.add_subparsers(dest='mode', required=True)
+    feedback.add_commands(sub)
     learn = sub.add_parser('learn', parents=[rule], help='screen counterexamples on broken and fixed snapshots')
     learn.add_argument('bad', type=Path)
     learn.add_argument('project', metavar='fixed', type=Path)
@@ -87,6 +95,8 @@ def arguments():
                         help='block a checks-only plan that does not declare any critical behavior')
     opts = parser.parse_args()
     opts.project = opts.project.resolve()
+    if opts.mode == 'feedback':
+        return opts
     if opts.mode in ('accept', 'discover'):
         opts.plan = opts.plan.resolve()
     else:
@@ -100,6 +110,19 @@ def arguments():
 def summary(results):
     return {'total': len(results), 'failed': [k for k, v in results.items() if v == 'failed'],
             'incomplete': [k for k, v in results.items() if v not in ('passed', 'failed')]}
+
+
+def run_command(step, env, timeout, stdout, stderr=subprocess.STDOUT):
+    """Time the recorded command, keeping replay input separate from project checks."""
+    stdin = {'input': json.dumps(step['request']).encode()} if 'request' in step else {'stdin': subprocess.DEVNULL}
+    start = time.monotonic()
+    try:
+        proc = subprocess.run(step['command'], cwd=step['cwd'], env=env, stdout=stdout,
+                              stderr=stderr, timeout=timeout, check=False, **stdin)
+        step['exit'] = proc.returncode
+        return proc.returncode
+    finally:
+        step['seconds'] = round(time.monotonic() - start, 3)
 
 
 def run(opts, report, dest, label, root, spec, cases=None, selected=None, *, inventory=False):
@@ -124,18 +147,11 @@ def run(opts, report, dest, label, root, spec, cases=None, selected=None, *, inv
             'log': log.name, 'exit': None}
     report['runs'].append(step)
     env = dict(os.environ, PYTEST_ADDOPTS='', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1', PYTHONDONTWRITEBYTECODE='1')
-    start = time.monotonic()
-    try:
-        with log.open('xb') as stream:
-            proc = subprocess.run(cmd, input=json.dumps(payload).encode(), cwd=root, env=env,
-                                  stdout=stream, stderr=subprocess.STDOUT, timeout=opts.timeout, check=False)
-        step['exit'] = proc.returncode
-    finally:
-        step['seconds'] = round(time.monotonic() - start, 3)
+    with log.open('xb') as stream:
+        code = run_command(step, env, opts.timeout, stream)
     require(output.is_file(), f'{label}: pytest produced no report, see {log.name}')
-    raw = json.loads(output.read_bytes())
-    step.update(raw=output.name, sha256=digest(output), native=summary(raw['native']), cases=summary(raw['cases']))
-    step['calls'] = raw['calls']
+    raw = json.loads(evidence_bytes(output, step), object_pairs_hook=unique_fields)
+    step.update(raw=output.name, calls=raw['calls'], native=summary(raw['native']), cases=summary(raw['cases']))
     for group in ('native', 'cases'):
         # A failed assertion and a teardown error can belong to the same test.
         step[group]['incomplete'] = list(dict.fromkeys(step[group]['incomplete'] + raw['incomplete'][group]))
@@ -146,13 +162,12 @@ def run(opts, report, dest, label, root, spec, cases=None, selected=None, *, inv
             label + ': empty or unexpected suite')
     if selected is not None:
         require(set(raw['cases']) == set(selected), label + ': selected tests missing')
-    if inventory and (step['native']['incomplete'] or step['cases']['incomplete']):
-        require(proc.returncode == raw['exit'] and proc.returncode in (0, 1),
-                label + ': incomplete pytest run')
-        return raw['native'], raw['cases']
-    require(not step['native']['incomplete'] and not step['cases']['incomplete'], label + ': skipped, errored or unexecuted test')
-    failed = bool(step['native']['failed'] or step['cases']['failed'])
-    require(proc.returncode == raw['exit'] == int(failed), label + ': pytest exit inconsistent with results')
+    if step['native']['incomplete'] or step['cases']['incomplete']:
+        require(inventory, label + ': skipped, errored or unexecuted test')
+        require(code == raw['exit'] and code in (0, 1), label + ': incomplete pytest run')
+    else:
+        failed = bool(step['native']['failed'] or step['cases']['failed'])
+        require(code == raw['exit'] == int(failed), label + ': pytest exit inconsistent with results')
     return raw['native'], raw['cases']
 
 
@@ -195,11 +210,8 @@ def learn(opts, report, dest):
         require('failed' not in base['fixed'].values(), 'fixed version fails native tests')
         report['native_already_failing'] = summary(base['bad'])['failed']
         spec['required'] = sorted(base['fixed'])
+    selected = None
     for round_id in (1, 2):
-        selected = None
-        if opts.standalone and round_id == 2:
-            # Check that excluded tests were not prerequisites for the accepted ones.
-            selected = screen(candidates, report)
         for name, root in roots.items():
             native, extra = run(opts, report, dest, f'{name}-{round_id}', root, spec, cases, selected)
             require(native == base.get(name, {}), 'native results changed with candidates')
@@ -207,7 +219,10 @@ def learn(opts, report, dest):
             if selected:
                 expected = {key: expected[key] for key in selected}
             require(extra == expected, 'unstable candidate results')
-    spec['selected'] = screen(candidates, report)
+        if opts.standalone and round_id == 1:
+            # The second round must work without the excluded tests.
+            selected = screen(candidates, report)
+    spec['selected'] = selected or screen(candidates, report)
     require(digest(opts.cases) == sha, 'candidate changed during screening')
     opts.rule.parent.mkdir(parents=True, exist_ok=True)
     if cases != stored:
@@ -275,6 +290,9 @@ def check(opts, report, dest, *, inventory=False):
         require(not missing, f'{len(missing)} required native tests missing')
     require(digest(opts.rule) == report['rule_sha256'], 'rule changed while running')
     result = report['runs'][-1]
+    if inventory:
+        report['tests'] = [*native, *extra]
+        report['failed'] = result['native']['failed'] + result['cases']['failed']
     incomplete = result['native']['incomplete'] + result['cases']['incomplete']
     if incomplete:
         report.update(incomplete=incomplete, reason='skipped, errored or unexecuted rule or native test')
@@ -335,6 +353,15 @@ def group_rename_reviews(result, checks):
 
 def main():
     opts = arguments()
+    if opts.mode == 'feedback':
+        try:
+            print(json.dumps(feedback.manage(opts)))
+            return 0
+        except feedback.ERRORS as exc:
+            detail = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+            print(json.dumps({'status': 'UNKNOWN', 'reason': detail}))
+            return 2
+    session = feedback.start(opts.project) if opts.mode != 'discover' else None
     report = {'mode': opts.mode, 'at': datetime.now(timezone.utc).isoformat(), 'project': str(opts.project),
               'argv': sys.argv[1:], 'cwd': str(Path.cwd()), 'timeout': opts.timeout,
               'status': 'UNKNOWN', 'runs': [], 'cli': digest(Path(__file__)), 'runner': digest(RUNNER)}
@@ -378,15 +405,15 @@ def main():
         except OSError as exc:
             report.update(status='UNKNOWN', reason=str(exc))
             path = None
-    result = {key: report[key] for key in ('status', 'expect', 'selected', 'reason', 'native_already_failing') if key in report}
+    feedback.record(session, report)
+    fields = ('status', 'expect', 'selected', 'reason', 'native_already_failing', 'scope', 'possible_renames',
+              'plan_sha256', 'comparison', 'unmapped', 'mapped_status', 'workflow_gaps', 'coverage',
+              'environment', 'requirements')
+    result = {key: report[key] for key in fields if key in report}
     if 'source' in report and opts.mode != 'accept':
         result['source'] = report['source']
     if opts.mode == 'check' and report['runs']:
         result.update({k: report['runs'][-1][k] for k in ('native', 'cases') if k in report['runs'][-1]})
-    for key in ('scope', 'possible_renames', 'plan_sha256', 'comparison', 'unmapped', 'mapped_status',
-                'workflow_gaps', 'coverage', 'environment', 'requirements'):
-        if key in report:
-            result[key] = report[key]
     if opts.mode == 'discover' and 'detected' in report:
         result.update(plan=str(opts.plan), detected=[k['kind'] for k in report['detected']])
     if 'checks' in report:

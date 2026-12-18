@@ -6,7 +6,7 @@ import platform
 import re
 from pathlib import Path
 
-from .cli import read_rule, require, save, unique_fields
+from .cli import digest, read_rule, require, save, unique_fields
 
 NPM = {
     'vitest run': 'vitest', 'playwright test': 'playwright',
@@ -92,7 +92,7 @@ def local_pytest(root):
             'no workflow or explicit pytest testpaths in pyproject.toml, supply a reviewed checks plan')
     for path in paths:
         directory(root, path)
-    source = {'config': 'pyproject.toml', 'sha256': hashlib.sha256(config.read_bytes()).hexdigest(),
+    source = {'config': 'pyproject.toml', 'sha256': digest(config),
               'setup': [], 'unmapped': []}
     return {'source': source, 'checks': [{'id': 'pytest', 'kind': 'pytest', 'paths': paths}]}
 
@@ -220,5 +220,5 @@ def discover(opts, report, dest):
         plan['requirements'] = report['requirements'] = requirements
     opts.plan.parent.mkdir(parents=True, exist_ok=True)
     save(opts.plan, plan)
-    report['plan_sha256'] = hashlib.sha256(opts.plan.read_bytes()).hexdigest()
+    report['plan_sha256'] = digest(opts.plan)
     return 'DRAFT'

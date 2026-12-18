@@ -21,6 +21,32 @@ verifycli --version
 
 [Flaskr 正文格式](examples/flaskr/body_format.py)可以复制到 Flaskr 的 `tests/test_body_format.py`，复用它的登录和数据库夹具。[排列回归](examples/more_itertools/permutations.py)可以复制到 more-itertools 的 `tests/test_regression.py`。前者检查只改标题时是否删掉正文首尾空白，后者检查非相邻重复值有没有漏掉排列、长度为一时能否处理列表元素。
 
+**可选的本地统计**
+
+所有项目初始关闭。在目标项目的 Python 环境安装本包，进入该项目根目录。需要统计时，先授权一次，再给日常 pytest 命令加 `-p verifycli.observe`。原有测试参数照用。
+
+```sh
+python -m verifycli feedback enable . --days 30
+python -m pytest -p verifycli.observe tests -q
+python -m verifycli feedback summary .
+```
+
+1. **记录**。授权按当前用户的状态目录和项目绝对路径生效，子项目单独授权。插件只观察本次 pytest，会话内不会再跑一遍测试。单独运行未加载插件的 pytest 不记录。授权后 `check`、`accept`、`learn` 和 `learn-git` 各记录一次，筛选中的预期失败不会记成复发。发现命令、仅收集用例和嵌套的内部 pytest 不计。已有的强制检查仍按原命令执行。
+2. **分析**。`feedback events .` 在本机列出运行编号、时间、命令类别、结果、耗时、原因分类和复核标记。`feedback summary .` 按需计算统计。相同测试连续失败计入 `repeat_failures`，失败、实际通过、再次失败才计入 `recurrence_candidates`。两次失败是否同一根因仍需核查。测试未选中或跳过不能证明恢复。改名或规则内容变化可能中断关联。机器毫秒数取自 pytest 会话或 CLI 内部计时。规则变化按同一规则路径上观测到的摘要变化计数。它们都不能换算成人工工时。
+3. **分享**。`feedback preview .` 只显示汇总数字和文件摘要。确认后执行 `feedback export . --confirm SHA256 --out ../counts.json`，把 SHA256 换为刚看到的摘要。数字变化需重新预览，已有文件不会被覆盖。导出只写本地文件，由你自行决定是否分享。工具没有上传接口。
+
+缺失必跑项、绑定测试来源变化等会产生复核线索。核验第 3 次运行确为误拦后可执行 `python -m verifycli feedback mark . --run 3 --as false-block`。仅表示复核过用 `reviewed`，撤销标记用 `clear`。只有明确标记才计为误拦。标记不会修改断言、规则、基线、退出码或原验收报告。
+
+```sh
+python -m verifycli feedback status .
+python -m verifycli feedback disable .
+python -m verifycli feedback purge .
+```
+
+以上命令依次用于查看、停止新增、清除本项目统计并撤权，按需选用。保留期默认为 30 天，可用 `enable . --days N` 调整到 1–365 天。过期事件在下次管理或写入时清理，没有后台进程。统计库出错会提示，原测试结果照常返回。
+
+统计库默认位于当前用户的 `LOCALAPPDATA/verifycli`，未设置时为 `~/.local/state/verifycli`。可在运行前将 `VERIFYCLI_STATE_DIR` 设为项目外的个人本地绝对目录，例如 D 盘的私有目录。请在各次运行中使用同一个目录。库内用项目专属随机密钥计算规则与失败测试的代号，原文路径、命令参数、源码、提示词、凭据和日志不进入统计。库由本机账户权限保护。清除统计不影响单独导出的文件或原先的验收证据。
+
 **独立保存一条反例**
 
 例如，目标项目有两个快照 `../broken` 和 `../fixed`。出现过的错误是重复元素混在不可直接比较的值中时，60 个不同排列只返回 52 个。用本仓库的示例筛选。
@@ -69,7 +95,7 @@ verifycli accept ../app --plan ../checks/plan.json --require-coverage --out ../r
 
 **验证本仓库**
 
-需要 Git。使用新虚拟环境安装测试依赖，运行[验收清单](examples/accept.json)即可检查 Ruff、pytest 和四项关键行为。
+需要 Git。使用新虚拟环境安装测试依赖，运行[验收清单](examples/accept.json)即可检查 Ruff、pytest 和六项关键行为。
 
 ```sh
 python -m pip install -e ".[test]"

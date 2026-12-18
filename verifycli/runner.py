@@ -7,6 +7,8 @@ import pytest
 
 
 class Capture:
+    verifycli_replay = True
+
     def __init__(self, candidate, selected, changed):
         self.candidate = candidate
         self.selected = selected
